@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Web App AI</title>
+    <style>
+        /* Base & Reset */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+        body, html { height: 100%; overflow: hidden; background-color: #f8fafc; }
+
+        /* Layout */
+        .wrapper { display: flex; height: 100vh; width: 100vw; }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px; background-color: #0f172a; color: #f8fafc;
+            display: flex; flex-direction: column; padding: 30px 20px; z-index: 10;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+        }
+        .sidebar-header h2 { font-size: 1.4rem; font-weight: 600; color: #fff; margin-bottom: 5px; }
+        .sidebar-header p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 30px; }
+        
+        .nav-menu { display: flex; flex-direction: column; gap: 10px; flex-grow: 1; }
+        .nav-btn {
+            padding: 14px 18px; background: none; border: none; border-radius: 8px;
+            color: #94a3b8; font-size: 0.95rem; font-weight: 500; text-align: left;
+            cursor: pointer; transition: all 0.25s ease; display: flex; align-items: center; gap: 12px;
+        }
+        .nav-btn:hover { background-color: #1e293b; color: #f8fafc; }
+        .nav-btn.active { background-color: #38bdf8; color: #0f172a; font-weight: 600; }
+        
+        .sidebar-footer { font-size: 0.8rem; color: #64748b; border-top: 1px solid #1e293b; padding-top: 20px; text-align: center; }
+
+        /* Main Content Area */
+        .main-content { flex-grow: 1; position: relative; background-color: #ffffff; }
+        .content-section {
+            width: 100%; height: 100%; display: none; 
+            flex-direction: column; justify-content: center; align-items: center;
+            animation: fadeIn 0.4s ease; padding: 40px; text-align: center;
+        }
+        .content-section.active { display: flex; }
+        
+        iframe.content-section { display: none; border: none; padding: 0; }
+        iframe.content-section.active { display: block; }
+
+        /* Typography & Styles */
+        h1 { font-size: 3.5rem; color: #0f172a; margin-bottom: 15px; }
+        h2 { font-size: 2.2rem; color: #334155; margin-bottom: 20px; font-weight: 500; }
+        p.subtitle { font-size: 1.2rem; color: #64748b; }
+
+        /* Why Slides Container (Diperbarui untuk ilustrasi) */
+        .why-container { 
+            width: 100%; max-width: 800px; height: 350px; 
+            display: flex; justify-content: center; align-items: center;
+        }
+        .slide { display: none; flex-direction: column; align-items: center; width: 100%; }
+        .slide.active { display: flex; animation: slideUp 0.5s ease; }
+        
+        /* Gaya Ilustrasi Slide */
+        .slide-illustration { 
+            font-size: 6rem; 
+            margin-bottom: 20px; 
+            animation: float 3s ease-in-out infinite; 
+            text-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        .slide h2 { font-size: 2.5rem; line-height: 1.4; color: #0f172a; }
+        
+        /* Kontrol Tombol Slide */
+        .slide-controls { margin-top: 20px; display: flex; gap: 15px; justify-content: center; }
+        .btn-slide {
+            padding: 10px 24px; font-size: 1rem; border: none; background: #38bdf8;
+            color: #0f172a; font-weight: 600; border-radius: 6px; cursor: pointer; transition: 0.2s;
+        }
+        .btn-slide:hover { background: #0284c7; color: #fff; }
+        .btn-slide:disabled { background: #cbd5e1; color: #94a3b8; cursor: not-allowed; }
+
+        /* Tools Grid Layout */
+        .tools-grid { display: flex; gap: 30px; margin-top: 40px; justify-content: center; flex-wrap: wrap; }
+        .tool-card {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px;
+            padding: 40px 30px; width: 260px; text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05); transition: transform 0.3s ease;
+        }
+        .tool-card:hover { transform: translateY(-10px); border-color: #38bdf8; }
+        .tool-icon { font-size: 4rem; margin-bottom: 20px; }
+        .tool-card h3 { font-size: 1.5rem; color: #0f172a; margin-bottom: 10px; }
+        .tool-card p { font-size: 1rem; color: #64748b; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Presentasi AI</h2>
+                <p>Web App Demonstrasi</p>
+                
+                <nav class="nav-menu">
+                    <button class="nav-btn active" onclick="switchSection('sec-home', this)"><span>🏠</span> Welcome</button>
+                    <button class="nav-btn" onclick="switchSection('sec-why', this)"><span>❓</span> Why?</button>
+                    <button class="nav-btn" onclick="switchSection('sec-tools', this)"><span>🛠️</span> Tools</button>
+                    <button class="nav-btn" onclick="switchSection('sec-gold', this)"><span>🪙</span> Gold Carousel</button>
+                    <button class="nav-btn" onclick="switchSection('sec-meta', this)"><span>📈</span> Meta Analyzer</button>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <p>Presentasi Web App AI © 2026</p>
+            </div>
+        </aside>
+
+        <!-- KONTEN UTAMA -->
+        <main class="main-content">
+            
+            <!-- SECTION: WELCOME -->
+            <div id="sec-home" class="content-section active">
+                <h1>Welcome!</h1>
+                <p class="subtitle">Demonstrasi Penggunaan AI oleh Fauzan Noer Kurniawan</p>
+            </div>
+
+            <!-- SECTION: WHY? -->
+            <div id="sec-why" class="content-section">
+                <div class="why-container">
+                    <!-- Slide 1 -->
+                    <div class="slide active">
+                        <div class="slide-illustration">🥱📚</div>
+                        <h2>Berdasarkan penugasan apa yang paling membuat malas</h2>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="slide">
+                        <div class="slide-illustration">🚀🔍</div>
+                        <h2>Kemudahan akses informasi</h2>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="slide">
+                        <div class="slide-illustration">🪙📊</div>
+                        <h2>Dua web app, yaitu Web App Gold Carousel dan Meta Ads Analyzer</h2>
+                    </div>
+                </div>
+                <!-- Kontrol Navigasi Slide -->
+                <div class="slide-controls">
+                    <button class="btn-slide" id="btnPrev" onclick="changeSlide(-1)" disabled>← Sebelumnya</button>
+                    <button class="btn-slide" id="btnNext" onclick="changeSlide(1)">Selanjutnya →</button>
+                </div>
+            </div>
+
+            <!-- SECTION: TOOLS -->
+            <div id="sec-tools" class="content-section">
+                <h1>AI yang digunakan</h1>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="tool-icon">✨</div>
+                        <h3>Gemini AI</h3>
+                        <p>Sebagai asisten diskusi</p>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon">🧠</div>
+                        <h3>OPENAI</h3>
+                        <p>Sebagai otak AI</p>
+                    </div>
+                    <div class="tool-card">
+                        <div class="tool-icon">💻</div>
+                        <h3>Claude</h3>
+                        <p>Sebagai programmer</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: IFRAME APP 1 -->
+            <iframe id="sec-gold" class="content-section" src="https://melodious-truffle-23a3a9.netlify.app/"></iframe>
+
+            <!-- SECTION: IFRAME APP 2 -->
+            <iframe id="sec-meta" class="content-section" src="https://jovial-ganache-db1f59.netlify.app/"></iframe>
+
+        </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Logika Perpindahan Menu Sidebar
+        function switchSection(sectionId, btnElement) {
+            // Sembunyikan semua section
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+            // Reset status tombol navigasi
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Tampilkan section yang dituju
+            document.getElementById(sectionId).classList.add('active');
+            // Tandai tombol yang diklik
+            btnElement.classList.add('active');
+
+            // Reset slide 'Why?' kembali ke awal setiap kali menu 'Why?' diklik
+            if(sectionId === 'sec-why') {
+                currentSlide = 0;
+                updateSlideView();
+            }
+        }
+
+        // Logika Perpindahan Slide di dalam menu "Why?"
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            updateSlideView();
+        }
+
+        function updateSlideView() {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide].classList.add('active');
+            
+            // Atur nyala/mati tombol navigasi slide
+            document.getElementById('btnPrev').disabled = currentSlide === 0;
+            document.getElementById('btnNext').disabled = currentSlide === slides.length - 1;
+        }
+    </script>
+
+</body>
+</html>
