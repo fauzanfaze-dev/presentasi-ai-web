@@ -16,7 +16,7 @@
         .sidebar {
             width: 280px; background-color: #0f172a; color: #f8fafc;
             display: flex; flex-direction: column; padding: 30px 20px; z-index: 10;
-            box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+            box-shadow: 4px 0 10px rgba(0,0,0,0.05); flex-shrink: 0;
         }
         .sidebar-header h2 { font-size: 1.4rem; font-weight: 600; color: #fff; margin-bottom: 5px; }
         .sidebar-header p { font-size: 0.85rem; color: #94a3b8; margin-bottom: 30px; }
@@ -33,15 +33,15 @@
         .sidebar-footer { font-size: 0.8rem; color: #64748b; border-top: 1px solid #1e293b; padding-top: 20px; text-align: center; }
 
         /* Main Content Area */
-        .main-content { flex-grow: 1; position: relative; background-color: #ffffff; }
+        .main-content { flex-grow: 1; position: relative; background-color: #ffffff; height: 100%; overflow-y: auto; }
         .content-section {
-            width: 100%; height: 100%; display: none; 
+            width: 100%; min-height: 100%; display: none; 
             flex-direction: column; justify-content: center; align-items: center;
             animation: fadeIn 0.4s ease; padding: 40px; text-align: center;
         }
         .content-section.active { display: flex; }
         
-        iframe.content-section { display: none; border: none; padding: 0; }
+        iframe.content-section { display: none; border: none; padding: 0; height: 100%; }
         iframe.content-section.active { display: block; }
 
         /* Typography & Styles */
@@ -49,7 +49,7 @@
         h2 { font-size: 2.2rem; color: #334155; margin-bottom: 20px; font-weight: 500; }
         p.subtitle { font-size: 1.2rem; color: #64748b; }
 
-        /* Why Slides Container (Diperbarui untuk ilustrasi) */
+        /* Why Slides Container */
         .why-container { 
             width: 100%; max-width: 800px; height: 350px; 
             display: flex; justify-content: center; align-items: center;
@@ -57,16 +57,13 @@
         .slide { display: none; flex-direction: column; align-items: center; width: 100%; }
         .slide.active { display: flex; animation: slideUp 0.5s ease; }
         
-        /* Gaya Ilustrasi Slide */
         .slide-illustration { 
-            font-size: 6rem; 
-            margin-bottom: 20px; 
+            font-size: 6rem; margin-bottom: 20px; 
             animation: float 3s ease-in-out infinite; 
             text-shadow: 0 10px 15px rgba(0,0,0,0.1);
         }
         .slide h2 { font-size: 2.5rem; line-height: 1.4; color: #0f172a; }
         
-        /* Kontrol Tombol Slide */
         .slide-controls { margin-top: 20px; display: flex; gap: 15px; justify-content: center; }
         .btn-slide {
             padding: 10px 24px; font-size: 1rem; border: none; background: #38bdf8;
@@ -95,66 +92,93 @@
             50% { transform: translateY(-15px); }
             100% { transform: translateY(0px); }
         }
+
+        /* 📱 RESPONSIVE MOBILE DESIGN */
+        @media (max-width: 768px) {
+            .wrapper { flex-direction: column; }
+            .sidebar {
+                width: 100%; height: auto; padding: 15px; 
+                flex-direction: column; z-index: 20;
+            }
+            .sidebar-header {
+                display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
+            }
+            .sidebar-header h2 { font-size: 1.2rem; margin: 0; }
+            .sidebar-header p, .sidebar-footer { display: none; } /* Sembunyikan elemen kurang penting di mobile */
+            
+            .nav-menu { 
+                flex-direction: row; gap: 8px; overflow-x: auto; 
+                padding-bottom: 5px; 
+                /* Hilangkan scrollbar default tapi tetap bisa di-scroll */
+                scrollbar-width: none; -ms-overflow-style: none;
+            }
+            .nav-menu::-webkit-scrollbar { display: none; }
+            
+            .nav-btn { padding: 10px 15px; font-size: 0.85rem; white-space: nowrap; flex-shrink: 0; }
+            
+            .content-section { padding: 20px; justify-content: flex-start; padding-top: 40px; }
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1rem; }
+            
+            .why-container { height: auto; min-height: 250px; }
+            .slide-illustration { font-size: 4.5rem; }
+            .slide h2 { font-size: 1.6rem; }
+            
+            .tools-grid { gap: 15px; margin-top: 20px; }
+            .tool-card { width: 100%; max-width: 300px; padding: 25px 20px; }
+        }
     </style>
 </head>
 <body>
 
     <div class="wrapper">
-        <!-- SIDEBAR -->
         <aside class="sidebar">
             <div class="sidebar-header">
                 <h2>Presentasi AI</h2>
                 <p>Web App Demonstrasi</p>
-                
-                <nav class="nav-menu">
-                    <button class="nav-btn active" onclick="switchSection('sec-home', this)"><span>🏠</span> Welcome</button>
-                    <button class="nav-btn" onclick="switchSection('sec-why', this)"><span>❓</span> Why?</button>
-                    <button class="nav-btn" onclick="switchSection('sec-tools', this)"><span>🛠️</span> Tools</button>
-                    <button class="nav-btn" onclick="switchSection('sec-gold', this)"><span>🪙</span> Gold Carousel</button>
-                    <button class="nav-btn" onclick="switchSection('sec-meta', this)"><span>📈</span> Meta Analyzer</button>
-                </nav>
             </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="switchSection('sec-home', this)"><span>🏠</span> Welcome</button>
+                <button class="nav-btn" onclick="switchSection('sec-why', this)"><span>❓</span> Why?</button>
+                <button class="nav-btn" onclick="switchSection('sec-tools', this)"><span>🛠️</span> Tools</button>
+                <button class="nav-btn" onclick="switchSection('sec-gold', this)"><span>🪙</span> Gold Carousel</button>
+                <button class="nav-btn" onclick="switchSection('sec-meta', this)"><span>📈</span> Meta Analyzer</button>
+            </nav>
+            
             <div class="sidebar-footer">
                 <p>Presentasi Web App AI © 2026</p>
             </div>
         </aside>
 
-        <!-- KONTEN UTAMA -->
         <main class="main-content">
             
-            <!-- SECTION: WELCOME -->
             <div id="sec-home" class="content-section active">
                 <h1>Welcome!</h1>
                 <p class="subtitle">Demonstrasi Penggunaan AI oleh Fauzan Noer Kurniawan</p>
             </div>
 
-            <!-- SECTION: WHY? -->
             <div id="sec-why" class="content-section">
                 <div class="why-container">
-                    <!-- Slide 1 -->
                     <div class="slide active">
                         <div class="slide-illustration">🥱📚</div>
                         <h2>Berdasarkan penugasan apa yang paling membuat malas</h2>
                     </div>
-                    <!-- Slide 2 -->
                     <div class="slide">
                         <div class="slide-illustration">🚀🔍</div>
                         <h2>Kemudahan akses informasi</h2>
                     </div>
-                    <!-- Slide 3 -->
                     <div class="slide">
                         <div class="slide-illustration">🪙📊</div>
                         <h2>Dua web app, yaitu Web App Gold Carousel dan Meta Ads Analyzer</h2>
                     </div>
                 </div>
-                <!-- Kontrol Navigasi Slide -->
                 <div class="slide-controls">
                     <button class="btn-slide" id="btnPrev" onclick="changeSlide(-1)" disabled>← Sebelumnya</button>
                     <button class="btn-slide" id="btnNext" onclick="changeSlide(1)">Selanjutnya →</button>
                 </div>
             </div>
 
-            <!-- SECTION: TOOLS -->
             <div id="sec-tools" class="content-section">
                 <h1>AI yang digunakan</h1>
                 <div class="tools-grid">
@@ -176,37 +200,26 @@
                 </div>
             </div>
 
-            <!-- SECTION: IFRAME APP 1 -->
             <iframe id="sec-gold" class="content-section" src="https://melodious-truffle-23a3a9.netlify.app/"></iframe>
 
-            <!-- SECTION: IFRAME APP 2 -->
             <iframe id="sec-meta" class="content-section" src="https://jovial-ganache-db1f59.netlify.app/"></iframe>
 
         </main>
     </div>
 
-    <!-- JAVASCRIPT -->
     <script>
-        // Logika Perpindahan Menu Sidebar
         function switchSection(sectionId, btnElement) {
-            // Sembunyikan semua section
             document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
-            // Reset status tombol navigasi
             document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            
-            // Tampilkan section yang dituju
             document.getElementById(sectionId).classList.add('active');
-            // Tandai tombol yang diklik
             btnElement.classList.add('active');
 
-            // Reset slide 'Why?' kembali ke awal setiap kali menu 'Why?' diklik
             if(sectionId === 'sec-why') {
                 currentSlide = 0;
                 updateSlideView();
             }
         }
 
-        // Logika Perpindahan Slide di dalam menu "Why?"
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
 
@@ -218,12 +231,9 @@
         function updateSlideView() {
             slides.forEach(slide => slide.classList.remove('active'));
             slides[currentSlide].classList.add('active');
-            
-            // Atur nyala/mati tombol navigasi slide
             document.getElementById('btnPrev').disabled = currentSlide === 0;
             document.getElementById('btnNext').disabled = currentSlide === slides.length - 1;
         }
     </script>
-
 </body>
 </html>
